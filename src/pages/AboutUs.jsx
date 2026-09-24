@@ -14,7 +14,7 @@ export default function AboutUs() {
 
   return (
     <>
-      <SEO 
+      <SEO
         title="About Jesus Is With Us Ministries | Our Faith & Mission"
         description="Learn about the foundation, divine vision, and history of Jesus Is With Us Ministries in Salem, Tamil Nadu under the guidance of Pastor Israel Raj."
         url="/about"
@@ -58,10 +58,24 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* 3. Divine Vision */}
+      {/* 3. Yoseppu - Youth Leader 
+      <div className={styles.sectionBgWhite}>
+        <div className={`container ${styles.aboutBlock}`} style={{ marginTop: 0, marginBottom: 0 }}>
+          <div className={styles.aboutText}>
+            <h2 data-aos="fade-up">{t('about_foundation_heading')}<span className="script-accent">{t('about_foundation_heading_2')}</span></h2>
+            <p data-aos="fade-up">{t('intro_desc_p1')}</p>
+            <p data-aos="fade-up">{t('intro_desc_p2')}</p>
+          </div>
+          <div className={styles.aboutImageRight}>
+            <img data-aos="fade-up" src="/assets/israel-pastor.png" alt="Pastor Israel Raj" className={styles.roundedOrganic} />
+          </div>
+        </div>
+      </div> */}
+
+      {/* 4. Divine Vision */}
       <DivineVision />
 
-      {/* 4. Milestones Timeline */}
+      {/* 5. Milestones Timeline */}
       <section data-aos="fade-up" className={`light-section ${styles.timelineSection}`}>
         <div className="container">
           <div className={styles.milestoneHeader}>
@@ -90,7 +104,7 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* 5. Conclusion */}
+      {/* 6. Conclusion */}
       <section data-aos="fade-up" style={{ background: '#ffffff', padding: '6rem 0', textAlign: 'center' }}>
         <div className="container">
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>

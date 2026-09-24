@@ -27,7 +27,7 @@ export const churchContent = {
     intro_btn_loc: 'Location',
     intro_btn_contact: 'Contact',
     intro_started: 'Started At',
-    intro_started_val: 'Year of 1996',
+    intro_started_val: 'Year of 1997',
     intro_loc: 'Location',
     intro_loc_val: 'Kollapatty, Sarkar Gollappatti, Tamil Nadu 636030',
 
@@ -39,7 +39,7 @@ export const churchContent = {
     pastor_welcome_heading: 'A Warm Welcome From Pastor Israel Raj',
     pastor_welcome_verse: '"This is the Lord\'s doing; it is marvelous in our eyes."\n— Psalm 118:23',
     pastor_welcome_p1: 'By the abundant grace of our Lord Jesus Christ and through His wonderful guidance, we warmly welcome you to the new website of Jesus Is With Us Church!',
-    pastor_welcome_p2: 'From 1996 until today, we gratefully praise the Lord as we remember all the goodness He has done throughout our ministry journey. Since the dedication of our church building in 2009, the Lord has continued to do great things in the city of Salem and in the surrounding villages.',
+    pastor_welcome_p2: 'From 1997 until today, we gratefully praise the Lord as we remember all the goodness He has done throughout our ministry journey. Since the dedication of our church building in 2009, the Lord has continued to do great things in the city of Salem and in the surrounding villages.',
     pastor_revival_heading: 'Revival Is Our Goal!',
     pastor_revival_p1: 'According to the great vision that the Lord has given us, our primary mission is to "take the Word of the Lord throughout the whole world" and to see a great spiritual revival spread throughout our nation.',
     pastor_revival_list_heading: 'Through this website, you can:',
@@ -84,10 +84,11 @@ export const churchContent = {
     services_title: 'Our',
     services_title_2: 'Services',
     service_1: 'Sunday 1st Service:',
-    service_2: 'Womens Fasting Prayer:',
-    service_3: 'Bible Study (Wednesday):',
-    service_4: 'Friday Fasting Prayer:',
-    service_5: 'Saturday Night Worship:',
+    service_2: 'Women Fasting Prayer (Tue):',
+    service_3: 'Bible Study (Wed):',
+    service_4: 'Area Blessing Prayer (Thur):',
+    service_5: 'Fasting Prayer (Fri):',
+    service_6: 'Preparatory Prayer (Sat):',
     service_highlight: 'Free & Open to All - Join Us Live on YouTube!',
 
     // Home - Upcoming
@@ -225,7 +226,7 @@ export const churchContent = {
     fel_group_1_time: "Saturdays, 8:00 AM",
     fel_group_1_loc: "Main Hall",
     fel_group_1_desc: "Building strong men of faith through brotherhood and the Word.",
-    fel_group_2_title: "Women's Fellowship",
+    fel_group_2_title: "Women Fellowship",
     fel_group_2_time: "Saturdays, 10:00 AM",
     fel_group_2_loc: "Chapel",
     fel_group_2_desc: "Empowering women to live out their God-given purpose.",
@@ -344,9 +345,9 @@ export const churchContent = {
     con_card_visit: 'Visit Us',
     con_card_visit_desc: 'Jesus Is With Us Church M3FC+8C9, Kollapatty, Salem, Tamil Nadu 636030',
     con_card_call: 'Call Us',
-    con_card_call_desc: '+1 (234) 567-8900\n+1 (987) 654-3210',
+    con_card_call_desc: '0427- 238 2872\n',
     con_card_email: 'Email Us',
-    con_card_email_desc: 'jiwcministry033@gmail.com\nprayer@jesusiswithus.org',
+    con_card_email_desc: 'jiwcministry033@gmail.com\n',
     con_card_hours: 'Church Hours',
     con_card_hours_desc: 'Mon-Sat: 9:00 AM - 7:00 PM\nSun: 8:00 AM - 9:00 PM',
     con_toggle_general: 'General Inquiry',
@@ -419,7 +420,7 @@ export const churchContent = {
     intro_btn_loc: 'இடம்',
     intro_btn_contact: 'தொடர்பு',
     intro_started: 'ஆரம்பிக்கப்பட்டது',
-    intro_started_val: '1996 ஆம் ஆண்டு',
+    intro_started_val: '1997 ஆம் ஆண்டு',
     intro_loc: 'இடம்',
     intro_loc_val: 'கொல்லப்பட்டி, சர்க்கார் கொல்லப்பட்டி, தமிழ்நாடு 636030',
 
@@ -481,10 +482,11 @@ export const churchContent = {
     services_title: 'எங்கள்',
     services_title_2: 'ஆராதனைகள்',
     service_1: 'ஞாயிறு 1வது ஆராதனை:',
-    service_2: 'ஞாயிறு 2வது ஆராதனை:',
-    service_3: 'வேதப்படிப்பு (செவ்வாய்):',
-    service_4: 'வெள்ளி உபவாச ஜெபம்:',
-    service_5: 'சனி இரவு ஆராதனை:',
+    service_2: 'பெண்களுக்கான உபவாச ஜெபம் (செவ்):',
+    service_3: 'வேதாகமப் படிப்பு (புதன்):',
+    service_4: 'பகுதி ஆசீர்வாத ஜெபம் (வியா):',
+    service_5: 'உபவாசம் ஜெபம் (வெள்):',
+    service_6: 'ஆயத்த ஜெபம் (சனி):',
     service_highlight: 'அனைவருக்கும் அனுமதி இலவசம் - யூடியூபில் நேரலையில் இணையுங்கள்!',
 
     // Home - Upcoming
@@ -558,9 +560,9 @@ export const churchContent = {
 
     // Timeline Data (Dynamic Array for About page)
     timeline_events: [
-      { year: '1970', title: 'எளிய ஆரம்பம்', description: 'போதகர் இஸ்ரவேல் ராஜ் அவர்களின் தலைமையில் வெறும் 5 உறுப்பினர்களுடன் ஒரு சிறிய அறையில் ஒரு சிறிய ஜெபக் குழுவாகத் தொடங்கப்பட்டது.', image: '/assets/family-ministries.webp' },
-      { year: '1985', title: 'முதல் தேவாலய கட்டிடம்', description: 'தேவ கிருபையால், 500-க்கும் மேற்பட்ட உறுப்பினர்களுக்கு இடமளிக்கும் வகையில் எங்களது முதல் புதிய தேவாலயத்திற்கு மாறினோம்.', image: '/assets/family-ministries.webp' },
-      { year: '2005', title: 'உலகளாவிய நற்செய்தி ஊழியம்', description: 'சர்வதேச மிஷனரி பயணங்கள் மற்றும் சமூக ஆதரவு திட்டங்களை முதலில் தொடங்கினோம்.', image: '/assets/family-ministries.webp' },
+      { year: '1997', title: 'எளிய ஆரம்பம்', description: 'போதகர் இஸ்ரவேல் ராஜ் அவர்களின் தலைமையில் வெறும் 5 உறுப்பினர்களுடன் ஒரு சிறிய அறையில் ஒரு சிறிய ஜெபக் குழுவாகத் தொடங்கப்பட்டது.', image: '/assets/family-ministries.webp' },
+      { year: '2003', title: 'முதல் தேவாலய கட்டிடம்', description: 'தேவ கிருபையால், 500-க்கும் மேற்பட்ட உறுப்பினர்களுக்கு இடமளிக்கும் வகையில் எங்களது முதல் புதிய தேவாலயத்திற்கு மாறினோம்.', image: '/assets/family-ministries.webp' },
+      { year: '2004', title: 'உலகளாவிய நற்செய்தி ஊழியம்', description: 'சர்வதேச மிஷனரி பயணங்கள் மற்றும் சமூக ஆதரவு திட்டங்களை முதலில் தொடங்கினோம்.', image: '/assets/family-ministries.webp' },
       { year: '2021', title: 'புதிய தலைமை', description: 'போதகர் யோசேப்பு தலைமைப் பொறுப்பை ஏற்றுக்கொண்டார். அவர் இளைஞர் ஊழியம் மற்றும் டிஜிட்டல் நற்செய்தி ஊழியங்களில் புதிய கவனத்தை ஈர்த்தார்.', image: '/assets/family-ministries.webp' }
     ],
 
@@ -615,7 +617,7 @@ export const churchContent = {
     fel_intro_title_3: 'வளருவோம்',
     fel_intro_desc: 'இந்தப் பயணத்தை நாம் தனியாக நடக்க வேண்டியதில்லை. மற்றவர்களுடன் இணைவதற்கு, வேதத்தைப் படிப்பதற்கு, மற்றும் உண்மையான சமூகத்தை அனுபவிப்பதற்கு ஒரு ஐக்கியக் குழுவில் இணையுங்கள்.',
     fel_join_group_btn: 'குழுவில் இணையுங்கள்',
-    fel_group_1_title: "எழுப்புதல் தீப்பந்தங்கள் ஐக்கியம்",
+    fel_group_1_title: "குழந்தைகள் ஐக்கியம்",
     fel_group_1_time: "சனிக்கிழமைகள், 8:00 AM",
     fel_group_1_loc: "பிரதான மண்டபம்",
     fel_group_1_desc: "சகோதரத்துவம் மற்றும் வார்த்தையின் மூலம் விசுவாசமுள்ள வலிமையான மனிதர்களை உருவாக்குதல்.",

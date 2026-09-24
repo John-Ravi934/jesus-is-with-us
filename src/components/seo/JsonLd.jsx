@@ -5,20 +5,25 @@ export function JsonLd({ schema }) {
   );
 }
 
-const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://jesusiswithuschurch.vercel.app';
+const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://jesusiswithusministries.org';
 
 export const churchSchema = {
   "@context": "https://schema.org",
   "@type": ["Church", "Organization"],
-  "name": "Jesus Is With Us Ministries",
-  "alternateName": "Jesus Is With Us Church",
+  "name": "Jesus Is With Us Church",
+  "alternateName": [
+    "Jesus Is With Us Ministries", 
+    "Jesus Is With Us Church Salem", 
+    "Jesus Is With Us Church Kollapatti", 
+    "Yesu Nammodu Irukiror Sabai"
+  ],
   "url": SITE_URL,
   "logo": `${SITE_URL}/favicon.svg`,
   "image": `${SITE_URL}/assets/churchimage.webp`,
-  "description": "We are a vibrant Christian community in Salem, dedicated to worship, fellowship, and spreading the Gospel.",
+  "description": "Jesus Is With Us Church (also known as Jesus Is With Us Ministries) is a vibrant Christian community in Salem, Tamil Nadu, led by Pastor Israel Raj. Dedicated to worship, fellowship, and spreading the Gospel.",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "M3FC+8C9, Kollapatty",
+    "streetAddress": "M3FC+8C9, Kollapatty, Sarkar Gollappatti",
     "addressLocality": "Salem",
     "addressRegion": "Tamil Nadu",
     "postalCode": "636030",

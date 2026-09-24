@@ -47,7 +47,7 @@ export default function Footer() {
             <a href="https://www.facebook.com/share/1BqSmZKf3S/" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaFacebook size={20} /></a>
             <a href="https://www.instagram.com/jiwcministries?igsh=MXBqN2U3cHdrOWZjZg==" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaInstagram size={20} /></a>
             <a href="https://www.youtube.com/@jesusiswithusministries7844/featured" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaYoutube size={20} /></a>
-            <a href="https://sharechat.com/profile/1894693559?d=n" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaSharechat size={20} /></a>
+            <a href="https://sharechat.com/profile/jesusiswithusministry1997?d=n" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaSharechat size={20} /></a>
           </div>
         </div>
 
@@ -66,7 +66,7 @@ export default function Footer() {
           <h3>{t('footer_contact')}</h3>
           <ul>
             <li><MapPin size={18} /> {t('footer_address')}</li>
-            <li><Phone size={18} /> +91 1234567890 </li>
+            <li><Phone size={18} /> 0427- 238 2872 </li>
             <li><Mail size={18} /> jiwcministry033@gmail.com </li>
           </ul>
         </div>
