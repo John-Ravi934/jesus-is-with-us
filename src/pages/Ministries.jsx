@@ -11,7 +11,7 @@ export default function Ministries() {
   const ministries = [
     { title: t('min_list_gospel'), icon: <Globe size={40} />, img: '/assets/gospel-outreach.webp', desc: t('min_list_gospel_desc') },
     { title: t('min_list_village'), icon: <Home size={40} />, img: '/assets/village-ministries.webp', desc: t('min_list_village_desc') },
-    { title: t('min_list_children'), icon: <Heart size={40} />, img: '/assets/children-ministries.webp', desc: t('min_list_children_desc') },
+    { title: t('min_list_children'), icon: <Heart size={40} />, img: '/assets/children-ministries.jpeg', desc: t('min_list_children_desc') },
     { title: t('min_list_youth'), icon: <Users size={40} />, img: '/assets/youth-meeting.webp', desc: t('min_list_youth_desc') },
     { title: t('min_list_family'), icon: <Users size={40} />, img: '/assets/family-ministries.webp', desc: t('min_list_family_desc') },
     { title: t('min_list_worship'), icon: <Music size={40} />, img: '/assets/worship-ministries.webp', desc: t('min_list_worship_desc') }
@@ -21,7 +21,7 @@ export default function Ministries() {
 
   return (
     <>
-      <SEO 
+      <SEO
         title="Our Ministries | Jesus Is With Us Church"
         description="Explore the diverse ministries at Jesus Is With Us Church, including Youth, Family, Worship, and Village Outreach in Salem."
         url="/ministries"

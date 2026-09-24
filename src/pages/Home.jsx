@@ -91,9 +91,10 @@ export default function Home() {
 
   return (
     <>
-      <SEO 
-        title="Jesus Is With Us Church | Christian Church in Salem"
-        description="Welcome to Jesus Is With Us Ministries. Join our vibrant Christian community in Salem for worship, fellowship, and spreading the Gospel. Pastor Israel Raj."
+      <SEO
+        title="Jesus Is With Us Church | Christian Church in Salem | Jesus Is With Us Ministries"
+        description="Welcome to Jesus Is With Us Church (Jesus Is With Us Ministries) in Salem, Tamil Nadu. Join our vibrant Christian community for worship, fellowship, and spreading the Gospel. Pastor Israel Raj."
+        keywords="Jesus is with us, Jesus is with us Ministries, Jesus is with us Church, Jesus is with us Salem, Pastor Israel Raj, Jesus is with us Church Kollapatti, Christian Church Salem, Tamil Christian Messages, Sunday Worship Salem"
         url="/"
       />
       <JsonLd schema={churchSchema} />
@@ -231,7 +232,7 @@ export default function Home() {
                   <a href="https://www.youtube.com/@jesusiswithusministries7844/featured" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_youtube')}</a>
                   <a href="https://www.instagram.com/jiwcministries?igsh=MXBqN2U3cHdrOWZjZg==" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_instagram')}</a>
                   <a href="https://www.facebook.com/share/1BqSmZKf3S/" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_facebook')}</a>
-                  <a href="https://sharechat.com/profile/1894693559?d=n" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_sharechat')}</a>
+                  <a href="https://sharechat.com/profile/jesusiswithusministry1997?d=n" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_sharechat')}</a>
                 </div>
               </div>
 
@@ -465,10 +466,11 @@ export default function Home() {
           <h2>{t('services_title')} <span className="script-accent" style={{ color: 'var(--color-golden-accent)', fontSize: '1.2em' }}>{t('services_title_2')}</span></h2>
           <div className={styles.servicesList}>
             <p><strong>{t('service_1')}</strong> 6:00 AM - 8:00 AM</p>
-            <p><strong>{t('service_2')}</strong> 8:30 AM - 11:30 AM</p>
-            <p><strong>{t('service_3')}</strong> 6:30 PM - 8:30 PM</p>
-            <p><strong>{t('service_4')}</strong> 10:00 AM - 1:00 PM</p>
-            <p><strong>{t('service_5')}</strong> 7:00 PM - 9:00 PM</p>
+            <p><strong>{t('service_2')}</strong> 11:00 AM - 1:00 PM</p>
+            <p><strong>{t('service_3')}</strong> 7:00 PM - 8:30 PM</p>
+            <p><strong>{t('service_4')}</strong> 7:00 PM - 8:30 PM</p>
+            <p><strong>{t('service_5')}</strong> 11:00 AM - 1:00 PM</p>
+            <p><strong>{t('service_6')}</strong> 7:00 PM - 8:00 PM</p>
             <p className={styles.highlightService} style={{ color: '#db2777', border: 'none', fontWeight: 'bold' }}>
               {t('service_highlight')}
             </p>

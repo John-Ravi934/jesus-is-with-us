@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE_URL = process.env.VITE_SITE_URL || 'https://jesusiswithuschurch.vercel.app';
-const SITEMAP_PATH = path.join(__dirname, 'public', 'sitemap.xml');
+const SITE_URL = process.env.VITE_SITE_URL || 'https://jesusiswithusministries.org';
+const SITEMAP_PATH = path.join(__dirname, '..', 'public', 'sitemap.xml');
 
 // List of static routes in the React application
 const staticRoutes = [
