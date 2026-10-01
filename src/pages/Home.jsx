@@ -231,7 +231,7 @@ export default function Home() {
                   <a href="https://www.youtube.com/@jesusiswithusministries7844/featured" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_youtube')}</a>
                   <a href="https://www.instagram.com/jiwcministries?igsh=MXBqN2U3cHdrOWZjZg==" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_instagram')}</a>
                   <a href="https://www.facebook.com/share/1BqSmZKf3S/" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_facebook')}</a>
-                  <a href="https://sharechat.com/profile/1894693559?d=n" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_sharechat')}</a>
+                  <a href="https://sharechat.com/profile/jesusiswithusministry1997?d=n" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_sharechat')}</a>
                 </div>
               </div>
 
