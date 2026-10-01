@@ -5,6 +5,19 @@ import { supabase } from '../lib/supabase';
 import { saveMessage } from '../services/messageService';
 import { useLanguage } from '../contexts/LanguageContext';
 import styles from './Contact.module.css';
+import SEO from '../components/seo/SEO';
+import { JsonLd, generateBreadcrumbSchema } from '../components/seo/JsonLd';
+import { z } from 'zod';
+import { FaSharechat } from '../components/FaSharechat';
+
+const contactSchema = z.object({
+  fullName: z.string().min(2, "Name must be at least 2 characters").max(100, "Name is too long").regex(/^[A-Za-z\s\-'.]+$/, "Name contains invalid characters"),
+  email: z.string().email("Please provide a valid email address"),
+  subject: z.string().max(150, "Subject is too long").optional().nullable(),
+  phone: z.string().regex(/^\+?[\d\s-]{10,15}$/, "Invalid phone number format").optional().nullable().or(z.literal('')),
+  place: z.string().max(100, "Place name is too long").optional().nullable(),
+  message: z.string().min(10, "Message must be at least 10 characters").max(2000, "Message is too long")
+});
 
 export default function Contact() {
   const { t } = useLanguage();
@@ -35,6 +48,12 @@ export default function Contact() {
   }, []);
   return (
     <>
+      <SEO 
+        title="Contact Jesus Is With Us Church | Location & Service Times"
+        description="Contact Jesus Is With Us Ministries in Salem. Find our address, phone number, service times, and submit prayer requests."
+        url="/contact"
+      />
+      <JsonLd schema={generateBreadcrumbSchema([{ name: "Home", url: "/" }, { name: "Contact", url: "/contact" }])} />
       <section className={styles.hero} data-aos="fade-in">
         <div className={styles.heroOverlay}></div>
         <div className={`container ${styles.heroContent}`}>
@@ -108,13 +127,24 @@ export default function Contact() {
                 const formData = new FormData(e.target);
                 const payload = {
                   formType,
-                  fullName: formData.get('fullName'),
-                  email: formData.get('email'),
-                  subject: formData.get('subject'),
-                  phone: formData.get('phone'),
-                  place: formData.get('place'),
-                  message: formData.get('message')
+                  fullName: formData.get('fullName')?.trim(),
+                  email: formData.get('email')?.trim(),
+                  subject: formData.get('subject')?.trim() || null,
+                  phone: formData.get('phone')?.trim() || null,
+                  place: formData.get('place')?.trim() || null,
+                  message: formData.get('message')?.trim()
                 };
+
+                try {
+                  contactSchema.parse({
+                    ...payload,
+                    phone: payload.phone || ''
+                  });
+                } catch (validationError) {
+                  toast.error(validationError.errors[0].message);
+                  setIsSubmitting(false);
+                  return;
+                }
 
                 try {
                   // Save to DB so admin can see notifications
@@ -174,8 +204,8 @@ export default function Contact() {
                 <a data-aos="fade-up" href="https://www.youtube.com/@jesusiswithusministries7844/featured"  target="_blank" rel="noopener noreferrer" className={styles.socialIcon} style={{ padding: '0.8rem', background: '#f5f5f5', borderRadius: '50%', color: '#ff0000', display: 'inline-flex', transition: 'all 0.3s ease' }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
                 </a>
-                <a data-aos="fade-up" href="#" className={styles.socialIcon} style={{ padding: '0.8rem', background: '#f5f5f5', borderRadius: '50%', color: '#1da1f2', display: 'inline-flex', transition: 'all 0.3s ease' }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                <a data-aos="fade-up" href="https://sharechat.com/profile/jesusiswithusministry1997?d=n" target="_blank" rel="noopener noreferrer" className={styles.socialIcon} style={{ padding: '0.8rem', background: '#f5f5f5', borderRadius: '50%', color: '#ff6600', display: 'inline-flex', transition: 'all 0.3s ease' }}>
+                  <FaSharechat size={20} />
                 </a>
               </div>
             </div>
