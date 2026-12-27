@@ -91,10 +91,9 @@ export default function Home() {
 
   return (
     <>
-      <SEO
-        title="Jesus Is With Us Church | Christian Church in Salem | Jesus Is With Us Ministries"
-        description="Welcome to Jesus Is With Us Church (Jesus Is With Us Ministries) in Salem, Tamil Nadu. Join our vibrant Christian community for worship, fellowship, and spreading the Gospel. Pastor Israel Raj."
-        keywords="Jesus is with us, Jesus is with us Ministries, Jesus is with us Church, Jesus is with us Salem, Pastor Israel Raj, Jesus is with us Church Kollapatti, Christian Church Salem, Tamil Christian Messages, Sunday Worship Salem"
+      <SEO 
+        title="Jesus Is With Us Church | Christian Church in Salem"
+        description="Welcome to Jesus Is With Us Ministries. Join our vibrant Christian community in Salem for worship, fellowship, and spreading the Gospel. Pastor Israel Raj."
         url="/"
       />
       <JsonLd schema={churchSchema} />

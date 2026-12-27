@@ -14,7 +14,7 @@ export default function AboutUs() {
 
   return (
     <>
-      <SEO
+      <SEO 
         title="About Jesus Is With Us Ministries | Our Faith & Mission"
         description="Learn about the foundation, divine vision, and history of Jesus Is With Us Ministries in Salem, Tamil Nadu under the guidance of Pastor Israel Raj."
         url="/about"

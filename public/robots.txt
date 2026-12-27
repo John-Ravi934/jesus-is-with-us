@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /admin/*
 
-Sitemap: https://jesusiswithusministries.org/sitemap.xml
+Sitemap: https://jesusiswithuschurch.vercel.app/sitemap.xml
