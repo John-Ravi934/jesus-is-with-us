@@ -9,7 +9,6 @@ import { FaSharechat } from '../components/FaSharechat';
 import SEO from '../components/seo/SEO';
 import { JsonLd, generateBreadcrumbSchema } from '../components/seo/JsonLd';
 import { z } from 'zod';
-import { FaSharechat } from '../components/FaSharechat';
 
 const contactSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters").max(100, "Name is too long").regex(/^[A-Za-z\s\-'.]+$/, "Name contains invalid characters"),
