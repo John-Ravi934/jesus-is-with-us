@@ -46,7 +46,7 @@ export default function Fellowship() {
 
   return (
     <>
-      <SEO 
+      <SEO
         title="Fellowship & Small Groups | Jesus Is With Us Church"
         description="Join a fellowship group at Jesus Is With Us Church. We offer Men's, Women's, Youth, and Volunteer groups for spiritual growth and community support."
         url="/fellowship"
@@ -187,7 +187,7 @@ export default function Fellowship() {
             <Heart size={48} color="#fff" style={{ marginBottom: '1rem', position: 'relative', zIndex: 2 }} />
             <h3 data-aos="fade-up">{t('fel_whatsapp_title')}</h3>
             <p data-aos="fade-up">{t('fel_whatsapp_desc')}</p>
-            <a data-aos="fade-up" href="https://chat.whatsapp.com/your-invite-link" target="_blank" rel="noreferrer" className={styles.whatsappBtn}>
+            <a data-aos="fade-up" href="https://www.whatsapp.com/channel/0029Vb7ndN12ER6dhtyzJ435" target="_blank" rel="noreferrer" className={styles.whatsappBtn}>
               {t('fel_whatsapp_btn')}
             </a>
           </div>

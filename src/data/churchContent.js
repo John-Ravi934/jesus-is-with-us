@@ -76,7 +76,7 @@ export const churchContent = {
     // Divine Vision
     vision_label: 'THE DIVINE VISION',
     vision_heading: 'Taking God\'s Word Throughout the World',
-    vision_quote: '"To take the Word of the Lord throughout the whole world."',
+    vision_quote: '"To Take the Word of the Lord throughout the whole world."',
     vision_p1: 'The great vision given by the Lord to our senior pastor, Pastor Israel Raj, is:',
     vision_p2: 'With this global vision as our goal, the church continues to move forward without boundaries, utilizing modern technologies and direct ministry efforts to spread the Word of God and reach people across the world.',
 
@@ -89,6 +89,8 @@ export const churchContent = {
     service_4: 'Area Blessing Prayer (Thur):',
     service_5: 'Fasting Prayer (Fri):',
     service_6: 'Preparatory Prayer (Sat):',
+    chain_prayer_title: 'Chain prayer Timing list',
+    chain_prayer_daily: 'Daily',
     service_highlight: 'Free & Open to All - Join Us Live on YouTube!',
 
     // Home - Upcoming
@@ -165,10 +167,9 @@ export const churchContent = {
 
     // Timeline Data (Dynamic Array for About page)
     timeline_events: [
-      { year: '1997 - 2003', title: 'The Humble Beginning', description: 'Started as a small prayer group in a living room with just 5 members under Pastor Israel Raj.', image: '/assets/family-ministries.webp' },
-      { year: '2004 - 2009', title: 'First Church Building', description: 'By God\'s grace, we moved into our first dedicated sanctuary, accommodating over 500 members.', image: '/assets/family-ministries.webp' },
-      { year: '2009 - Current', title: 'Global Outreach Launched', description: 'Initiated our first international mission trips and established community support programs.', image: '/assets/family-ministries.webp' },
-      { year: '2021', title: 'New Leadership Era', description: 'Pastor Yoseppu took over the leadership, bringing a renewed focus on youth ministry and digital evangelism.', image: '/assets/family-ministries.webp' }
+      { year: '1997 - 2003', title: 'The Humble Beginning', description: 'Started as a small prayer group in a living room with just 5 members under Pastor Israel Raj.', image: '/assets/church_journey-1.png' },
+      { year: '2004 - 2009', title: 'First Church Building', description: 'By God\'s grace, we moved into our first dedicated sanctuary, accommodating over 500 members.', image: '/assets/church_journey-2.png' },
+      { year: '2009 - Current', title: 'Global Outreach Launched', description: 'Initiated our first international mission trips and established community support programs.', image: '/assets/church_journey-3.png' }
     ],
 
     // Ministries Page
@@ -345,7 +346,7 @@ export const churchContent = {
     con_card_visit: 'Visit Us',
     con_card_visit_desc: 'Jesus Is With Us Church M3FC+8C9, Kollapatty, Salem, Tamil Nadu 636030',
     con_card_call: 'Call Us',
-    con_card_call_desc: '0427- 238 2872\n',
+    con_card_call_desc: 'Ph: +91 95977 54872\nPh: +91 82206 66746\nLandline :0427-2382872',
     con_card_email: 'Email Us',
     con_card_email_desc: 'jiwcministry033@gmail.com\n',
     con_card_hours: 'Church Hours',
@@ -487,6 +488,8 @@ export const churchContent = {
     service_4: 'பகுதி ஆசீர்வாத ஜெபம் (வியா):',
     service_5: 'உபவாசம் ஜெபம் (வெள்):',
     service_6: 'ஆயத்த ஜெபம் (சனி):',
+    chain_prayer_title: 'தொடர் ஜெப நேரப் பட்டியல்',
+    chain_prayer_daily: 'தினமும்',
     service_highlight: 'அனைவருக்கும் அனுமதி இலவசம் - யூடியூபில் நேரலையில் இணையுங்கள்!',
 
     // Home - Upcoming
@@ -560,10 +563,9 @@ export const churchContent = {
 
     // Timeline Data (Dynamic Array for About page)
     timeline_events: [
-      { year: '1997', title: 'எளிய ஆரம்பம்', description: 'போதகர் இஸ்ரவேல் ராஜ் அவர்களின் தலைமையில் வெறும் 5 உறுப்பினர்களுடன் ஒரு சிறிய அறையில் ஒரு சிறிய ஜெபக் குழுவாகத் தொடங்கப்பட்டது.', image: '/assets/family-ministries.webp' },
-      { year: '2003', title: 'முதல் தேவாலய கட்டிடம்', description: 'தேவ கிருபையால், 500-க்கும் மேற்பட்ட உறுப்பினர்களுக்கு இடமளிக்கும் வகையில் எங்களது முதல் புதிய தேவாலயத்திற்கு மாறினோம்.', image: '/assets/family-ministries.webp' },
-      { year: '2004', title: 'உலகளாவிய நற்செய்தி ஊழியம்', description: 'சர்வதேச மிஷனரி பயணங்கள் மற்றும் சமூக ஆதரவு திட்டங்களை முதலில் தொடங்கினோம்.', image: '/assets/family-ministries.webp' },
-      { year: '2021', title: 'புதிய தலைமை', description: 'போதகர் யோசேப்பு தலைமைப் பொறுப்பை ஏற்றுக்கொண்டார். அவர் இளைஞர் ஊழியம் மற்றும் டிஜிட்டல் நற்செய்தி ஊழியங்களில் புதிய கவனத்தை ஈர்த்தார்.', image: '/assets/family-ministries.webp' }
+      { year: '1997', title: 'எளிய ஆரம்பம்', description: 'போதகர் இஸ்ரவேல் ராஜ் அவர்களின் தலைமையில் வெறும் 5 உறுப்பினர்களுடன் ஒரு சிறிய அறையில் ஒரு சிறிய ஜெபக் குழுவாகத் தொடங்கப்பட்டது.', image: '/assets/church_journey-1.png' },
+      { year: '2003', title: 'முதல் தேவாலய கட்டிடம்', description: 'தேவ கிருபையால், 500-க்கும் மேற்பட்ட உறுப்பினர்களுக்கு இடமளிக்கும் வகையில் எங்களது முதல் புதிய தேவாலயத்திற்கு மாறினோம்.', image: '/assets/church_journey-2.png' },
+      { year: '2004', title: 'உலகளாவிய நற்செய்தி ஊழியம்', description: 'சர்வதேச மிஷனரி பயணங்கள் மற்றும் சமூக ஆதரவு திட்டங்களை முதலில் தொடங்கினோம்.', image: '/assets/church_journey-3.png' }
     ],
 
     // Ministries Page
@@ -740,7 +742,7 @@ export const churchContent = {
     con_card_visit: 'எங்களை சந்திக்க',
     con_card_visit_desc: 'இயேசு நம்மோடு இருக்கிறார் சபை M3FC+8C9, கொல்லப்பட்டி, சேலம், தமிழ்நாடு 636030',
     con_card_call: 'எங்களை அழைக்க',
-    con_card_call_desc: '+1 (234) 567-8900\n+1 (987) 654-3210',
+    con_card_call_desc: 'Ph: +91 95977 54872\nPh: +91 82206 66746\nLandline :0427-2382872',
     con_card_email: 'மின்னஞ்சல்',
     con_card_email_desc: 'jiwcministry033@gmail.com\nprayer@jesusiswithus.org',
     con_card_hours: 'சபை நேரங்கள்',

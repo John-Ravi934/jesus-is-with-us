@@ -1,13 +1,13 @@
 import { Helmet } from 'react-helmet-async';
 
-export default function SEO({ 
-  title, 
+export default function SEO({
+  title,
   description,
   keywords,
-  name = "Jesus Is With Us Ministries", 
-  type = "website", 
-  image = "/assets/churchimage.webp",
-  url = "" 
+  name = "Jesus Is With Us Ministries",
+  type = "website",
+  image = "/assets/church_image.webp",
+  url = ""
 }) {
   const siteUrl = import.meta.env.VITE_SITE_URL || 'https://jesusiswithusministries.org';
   const fullUrl = `${siteUrl}${url}`;

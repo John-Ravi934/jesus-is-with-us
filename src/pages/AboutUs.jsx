@@ -38,7 +38,7 @@ export default function AboutUs() {
               <p data-aos="fade-up">{t('intro_desc_p2')}</p>
             </div>
             <div className={styles.aboutImageRight}>
-              <img data-aos="fade-up" src="/assets/israel-pastor.png" alt="Pastor Israel Raj" className={styles.roundedOrganic} />
+              <img data-aos="fade-up" src="/assets/pastor_israelraj.webp" alt="Pastor Israel Raj" className={styles.roundedOrganic} />
             </div>
           </div>
         </div>
@@ -47,7 +47,7 @@ export default function AboutUs() {
         <div className={styles.sectionBgGray}>
           <div className={`container ${styles.aboutBlock} ${styles.reverseBlock}`} style={{ marginTop: 0, marginBottom: 0 }}>
             <div className={styles.aboutImageLeft}>
-              <img data-aos="fade-up" src="/assets/church-image.webp" alt="Church Dedication" className={styles.roundedOrganicAlt} />
+              <img data-aos="fade-up" src="/assets/church_image.webp" alt="Church Dedication" className={styles.roundedOrganicAlt} />
             </div>
             <div className={styles.aboutText}>
               <h2 data-aos="fade-up">{t('about_dedication_heading')}<span className="script-accent">{t('about_dedication_heading_2')}</span></h2>
@@ -67,7 +67,7 @@ export default function AboutUs() {
             <p data-aos="fade-up">{t('intro_desc_p2')}</p>
           </div>
           <div className={styles.aboutImageRight}>
-            <img data-aos="fade-up" src="/assets/israel-pastor.png" alt="Pastor Israel Raj" className={styles.roundedOrganic} />
+            <img data-aos="fade-up" src="/assets/pastor_israelraj.webp" alt="Pastor Israel Raj" className={styles.roundedOrganic} />
           </div>
         </div>
       </div> */}

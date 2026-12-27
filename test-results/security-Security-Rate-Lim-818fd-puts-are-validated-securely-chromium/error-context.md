@@ -78,10 +78,10 @@ Call log:
     - /url: https://www.facebook.com/share/1BqSmZKf3S/
     - img
   - link:
-    - /url: https://www.instagram.com/jiwcministries?igsh=MXBqN2U3cHdrOWZjZg==
+    - /url: https://www.instagram.com/jiwuchurchofficial?avpt=MXBqN2U3cHdrOWZjZg==
     - img
   - link:
-    - /url: https://www.youtube.com/@jesusiswithusministries7844/featured
+    - /url: https://www.youtube.com/@jesusiswithusministries/featured
     - img
   - link:
     - /url: "#"
@@ -102,10 +102,10 @@ Call log:
     - /url: https://www.facebook.com/share/1BqSmZKf3S/
     - img
   - link:
-    - /url: https://www.instagram.com/jiwcministries?igsh=MXBqN2U3cHdrOWZjZg==
+    - /url: https://www.instagram.com/jiwuchurchofficial?avpt=MXBqN2U3cHdrOWZjZg==
     - img
   - link:
-    - /url: https://www.youtube.com/@jesusiswithusministries7844/featured
+    - /url: https://www.youtube.com/@jesusiswithusministries/featured
     - img
   - link:
     - /url: https://sharechat.com/profile/1894693559?d=n

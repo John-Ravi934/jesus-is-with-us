@@ -112,7 +112,7 @@ export default function Home() {
           ></iframe>
         ) : (
           <video autoPlay loop muted playsInline className={styles.videoBg}>
-            <source src="/assets/gold-heaven-video.webm" type="video/mp4" />
+            <source src="/assets\jiwm_video.mp4" type="video/mp4" />
           </video>
         )}
 
@@ -158,7 +158,7 @@ export default function Home() {
             </div>
             <div data-aos="fade-up" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', position: 'relative' }}>
               <img
-                src="/assets/churchimage.webp"
+                src="/assets/church_image.webp"
                 alt="Jesus Is With Us Church"
                 style={{ width: '100%', maxWidth: '500px', display: 'block', margin: '-3rem auto -2rem auto', position: 'relative', zIndex: 1 }}
               />
@@ -192,7 +192,7 @@ export default function Home() {
               }}>
                 {/* Pastor Image without background */}
                 <div style={{ position: 'relative', width: '100%', padding: '0', display: 'flex', justifyContent: 'center' }}>
-                  <img data-aos="zoom-in" data-aos-duration="1000" src="/assets/israel-pastor.png" alt="Pastor Israel Raj" style={{ width: '100%', maxWidth: '500px', height: 'auto', display: 'block' }} />
+                  <img data-aos="zoom-in" data-aos-duration="1000" src="/assets/pastor_israelraj.webp" alt="Pastor Israel Raj" style={{ width: '100%', maxWidth: '500px', height: 'auto', display: 'block' }} />
                 </div>
 
                 {/* Content below image */}
@@ -209,19 +209,19 @@ export default function Home() {
               {/* Posters / Videos Section */}
               <div style={{ marginTop: 'auto' }}>
                 <div data-aos="fade-up" data-aos-delay="300" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '1.5rem' }}>
-                  <a href="https://www.youtube.com/@jesusiswithusministries7844/featured" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
+                  <a href="https://www.youtube.com/watch?v=EGM8hrQeMLM&list=PLce0r2v0QQjKyUcIgKmlkuay14trK6BeB" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
                     <img src="/assets/pastor-poster1.webp" alt="Message 1" style={{ width: '100%', display: 'block', aspectRatio: '16/9', objectFit: 'cover' }} />
                     <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)' }}>
                       <PlayCircle size={32} color="#ffffff" />
                     </div>
                   </a>
-                  <a href="https://www.youtube.com/@jesusiswithusministries7844/featured" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
+                  <a href="https://www.youtube.com/watch?v=gWDPYQQwyrU" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
                     <img src="/assets/pastor-poster2.webp" alt="Message 2" style={{ width: '100%', display: 'block', aspectRatio: '16/9', objectFit: 'cover' }} />
                     <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)' }}>
                       <PlayCircle size={32} color="#ffffff" />
                     </div>
                   </a>
-                  <a href="https://www.youtube.com/@jesusiswithusministries7844/featured" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
+                  <a href="https://www.youtube.com/watch?v=P0Zyn4O8lFc&list=PLce0r2v0QQjJqnE5RAmWGCrUCVjNrK1nw" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
                     <img src="/assets/pastor-poster3.webp" alt="Message 3" style={{ width: '100%', display: 'block', aspectRatio: '16/9', objectFit: 'cover' }} />
                     <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)' }}>
                       <PlayCircle size={32} color="#ffffff" />
@@ -229,8 +229,8 @@ export default function Home() {
                   </a>
                 </div>
                 <div data-aos="fade-up" data-aos-delay="400" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                  <a href="https://www.youtube.com/@jesusiswithusministries7844/featured" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_youtube')}</a>
-                  <a href="https://www.instagram.com/jiwcministries?igsh=MXBqN2U3cHdrOWZjZg==" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_instagram')}</a>
+                  <a href="https://www.youtube.com/@jesusiswithusministries/featured" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_youtube')}</a>
+                  <a href="https://www.instagram.com/jiwuchurchofficial?avpt=MXBqN2U3cHdrOWZjZg==" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_instagram')}</a>
                   <a href="https://www.facebook.com/share/1BqSmZKf3S/" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_facebook')}</a>
                   <a href="https://sharechat.com/profile/jesusiswithusministry1997?d=n" target="_blank" rel="noreferrer" style={{ padding: '0.5rem 1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '24px', color: '#475569', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '500' }}>{t('social_sharechat')}</a>
                 </div>
@@ -471,6 +471,19 @@ export default function Home() {
             <p><strong>{t('service_4')}</strong> 7:00 PM - 8:30 PM</p>
             <p><strong>{t('service_5')}</strong> 11:00 AM - 1:00 PM</p>
             <p><strong>{t('service_6')}</strong> 7:00 PM - 8:00 PM</p>
+
+            <div className={styles.chainPrayerBox}>
+              <h3 className={styles.chainPrayerTitle}>{t('chain_prayer_title')}</h3>
+              <div className={styles.chainPrayerSubtitle}>{t('chain_prayer_daily')}</div>
+              <div className={styles.chainPrayerTimes}>
+                <p>5:00 AM TO 6:00 AM</p>
+                <p>11:00 AM TO 1:00 PM</p>
+                <p>3:00 PM TO 4:00 PM</p>
+                <p>5:00 PM TO 6:00 PM</p>
+                <p>7:00 PM TO 8:00 PM</p>
+              </div>
+            </div>
+
             <p className={styles.highlightService} style={{ color: '#db2777', border: 'none', fontWeight: 'bold' }}>
               {t('service_highlight')}
             </p>
