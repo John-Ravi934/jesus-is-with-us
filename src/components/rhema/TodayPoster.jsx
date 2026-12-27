@@ -5,25 +5,64 @@ import ImageWithBlurhash from '../ImageWithBlurhash';
 
 export default function TodayPoster({ posters = [], activeIndex = 0, onChangeIndex }) {
   const scrollContainerRef = useRef(null);
+  const isProgrammaticScrollRef = useRef(false);
+  const scrollResetTimerRef = useRef(null);
+
+  const clearProgrammaticScroll = () => {
+    isProgrammaticScrollRef.current = false;
+    if (scrollResetTimerRef.current) {
+      clearTimeout(scrollResetTimerRef.current);
+      scrollResetTimerRef.current = null;
+    }
+  };
 
   useEffect(() => {
     const container = scrollContainerRef.current;
-    if (container) {
-      const targetScrollLeft = activeIndex * container.clientWidth;
-      if (Math.abs(container.scrollLeft - targetScrollLeft) > 10) {
-        container.scrollTo({
-          left: targetScrollLeft,
-          behavior: 'smooth'
-        });
+    if (!container) return;
+
+    const targetScrollLeft = activeIndex * container.clientWidth;
+    if (Math.abs(container.scrollLeft - targetScrollLeft) > 2) {
+      isProgrammaticScrollRef.current = true;
+      if (scrollResetTimerRef.current) {
+        clearTimeout(scrollResetTimerRef.current);
       }
+      container.scrollTo({
+        left: targetScrollLeft,
+        behavior: 'smooth'
+      });
+      // Fallback unlock in case smooth scroll finishes without hitting exact target
+      scrollResetTimerRef.current = setTimeout(clearProgrammaticScroll, 600);
     }
+
+    return () => {
+      if (scrollResetTimerRef.current) {
+        clearTimeout(scrollResetTimerRef.current);
+        scrollResetTimerRef.current = null;
+      }
+    };
   }, [activeIndex]);
 
   const handleScroll = (e) => {
-    if (!onChangeIndex) return;
     const container = e.target;
     const scrollLeft = container.scrollLeft;
     const width = container.clientWidth;
+    if (!width) return;
+
+    // Ignore intermediate scroll frames triggered by button-driven smooth scrolling
+    if (isProgrammaticScrollRef.current) {
+      const targetScrollLeft = activeIndex * width;
+      if (Math.abs(scrollLeft - targetScrollLeft) <= 2) {
+        clearProgrammaticScroll();
+      } else {
+        if (scrollResetTimerRef.current) {
+          clearTimeout(scrollResetTimerRef.current);
+        }
+        scrollResetTimerRef.current = setTimeout(clearProgrammaticScroll, 150);
+      }
+      return;
+    }
+
+    if (!onChangeIndex) return;
     const newIndex = Math.round(scrollLeft / width);
     if (newIndex !== activeIndex && newIndex >= 0 && newIndex < posters.length) {
       onChangeIndex(newIndex);
@@ -58,7 +97,8 @@ export default function TodayPoster({ posters = [], activeIndex = 0, onChangeInd
         </style>
         
         {posters.length > 1 && activeIndex > 0 && (
-          <button 
+          <button
+            type="button"
             onClick={handlePrev}
             style={{
               position: 'absolute',
@@ -120,7 +160,8 @@ export default function TodayPoster({ posters = [], activeIndex = 0, onChangeInd
         </div>
         
         {posters.length > 1 && activeIndex < posters.length - 1 && (
-          <button 
+          <button
+            type="button"
             onClick={handleNext}
             style={{
               position: 'absolute',

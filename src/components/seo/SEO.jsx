@@ -1,15 +1,15 @@
 import { Helmet } from 'react-helmet-async';
 
-export default function SEO({ 
-  title, 
+export default function SEO({
+  title,
   description,
   keywords,
-  name = "Jesus Is With Us Ministries", 
-  type = "website", 
-  image = "/assets/churchimage.webp",
-  url = "" 
+  name = "Jesus Is With Us Ministries",
+  type = "website",
+  image = "/assets/church_image.webp",
+  url = ""
 }) {
-  const siteUrl = import.meta.env.VITE_SITE_URL || 'https://jesusiswithusministries.org';
+  const siteUrl = import.meta.env.VITE_SITE_URL || 'https://jesusiswithuschurch.vercel.app';
   const fullUrl = `${siteUrl}${url}`;
   const fullImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
 
@@ -18,7 +18,6 @@ export default function SEO({
       {/* Standard metadata */}
       <title>{title}</title>
       <meta name="description" content={description} />
-      {keywords && <meta name="keywords" content={keywords} />}
 
       {/* Canonical Link */}
       <link rel="canonical" href={fullUrl} />

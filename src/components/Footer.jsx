@@ -38,15 +38,20 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.footerGrid}`}>
         <div className={styles.aboutCol}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', marginTop: '-5px' }}>
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', marginTop: '-5px', textDecoration: 'none' }}
+            aria-label="Go to Home page"
+          >
             <img src="/assets/logo.webp" alt="Jesus Is With Us Logo" style={{ height: '110px', objectFit: 'contain' }} />
             <h2 className={styles.logoText} style={{ margin: 0, color: '#fff', fontSize: '1.6rem', fontWeight: 'bold', lineHeight: '1.2' }}>{t('hero_title_1')}<br /><span className="script-accent" style={{ color: 'var(--color-golden-accent)', fontSize: '1.8rem', fontWeight: 'normal' }}>{t('hero_title_2')}</span></h2>
-          </div>
+          </Link>
           <p className={styles.tagline}>{t('footer_tagline')}</p>
           <div className={styles.socials} style={{ paddingBottom: '5px' }}>
             <a href="https://www.facebook.com/share/1BqSmZKf3S/" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaFacebook size={20} /></a>
-            <a href="https://www.instagram.com/jiwcministries?igsh=MXBqN2U3cHdrOWZjZg==" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaInstagram size={20} /></a>
-            <a href="https://www.youtube.com/@jesusiswithusministries7844/featured" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaYoutube size={20} /></a>
+            <a href="https://www.instagram.com/jiwuchurchofficial?avpt=MXBqN2U3cHdrOWZjZg==" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaInstagram size={20} /></a>
+            <a href="https://www.youtube.com/@jesusiswithusministries/featured" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaYoutube size={20} /></a>
             <a href="https://sharechat.com/profile/jesusiswithusministry1997?d=n" target="_blank" rel="noopener noreferrer" className={styles.socialIcon}><FaSharechat size={20} /></a>
           </div>
         </div>
@@ -66,7 +71,7 @@ export default function Footer() {
           <h3>{t('footer_contact')}</h3>
           <ul>
             <li><MapPin size={18} /> {t('footer_address')}</li>
-            <li><Phone size={18} /> 0427- 238 2872 </li>
+            <li><Phone size={18} /> +91 95977 54872, +91 82206 66746</li>
             <li><Mail size={18} /> jiwcministry033@gmail.com </li>
           </ul>
         </div>

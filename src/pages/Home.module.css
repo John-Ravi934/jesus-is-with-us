@@ -361,6 +361,40 @@
   padding-bottom: 0.5rem;
 }
 
+.chainPrayerBox {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  margin: 1.75rem 0 0.5rem 0;
+}
+
+.chainPrayerTitle {
+  color: var(--color-golden-accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.6rem 0;
+}
+
+.chainPrayerSubtitle {
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.chainPrayerTimes p {
+  border-bottom: none;
+  margin-bottom: 0.35rem;
+  padding-bottom: 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.chainPrayerTimes p:last-child {
+  margin-bottom: 0;
+}
+
 .highlightService {
   color: var(--color-primary-pink);
   font-weight: 700;

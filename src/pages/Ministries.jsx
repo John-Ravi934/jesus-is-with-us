@@ -9,7 +9,7 @@ import { JsonLd, generateBreadcrumbSchema } from '../components/seo/JsonLd';
 export default function Ministries() {
   const { t } = useLanguage();
   const ministries = [
-    { title: t('min_list_gospel'), icon: <Globe size={40} />, img: '/assets/gospel-outreach.webp', desc: t('min_list_gospel_desc') },
+    { id: 'gospel', title: t('min_list_gospel'), icon: <Globe size={40} />, img: '/assets/gospel-outreach.webp', desc: t('min_list_gospel_desc') },
     { title: t('min_list_village'), icon: <Home size={40} />, img: '/assets/village-ministries.webp', desc: t('min_list_village_desc') },
     { title: t('min_list_children'), icon: <Heart size={40} />, img: '/assets/children-ministries.jpeg', desc: t('min_list_children_desc') },
     { title: t('min_list_youth'), icon: <Users size={40} />, img: '/assets/youth-meeting.webp', desc: t('min_list_youth_desc') },
@@ -21,7 +21,7 @@ export default function Ministries() {
 
   return (
     <>
-      <SEO
+      <SEO 
         title="Our Ministries | Jesus Is With Us Church"
         description="Explore the diverse ministries at Jesus Is With Us Church, including Youth, Family, Worship, and Village Outreach in Salem."
         url="/ministries"
@@ -132,9 +132,22 @@ export default function Ministries() {
                 <p data-aos="fade-up" style={{ margin: '0' }}><strong>{t('min_popup_place_label')}</strong> {t('min_popup_place')}</p>
               </div>
 
-              <p data-aos="fade-up" style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.6, marginBottom: '24px' }}>
-                {selectedMinistry.desc}{t('min_popup_desc_suffix')}
-              </p>
+              {selectedMinistry.id === 'gospel' ? (
+                <div data-aos="fade-up" style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.6, marginBottom: '24px', overflowY: 'auto', maxHeight: '40vh', paddingRight: '10px' }}>
+                  <p style={{ marginBottom: '16px' }}>{t('min_gospel_full_p1')}</p>
+                  <p style={{ fontWeight: 'bold', marginBottom: '8px' }}>{t('min_gospel_full_core_title')}</p>
+                  <ul style={{ paddingLeft: '20px', marginBottom: '16px' }}>
+                    <li style={{ marginBottom: '8px' }}><strong>{t('min_gospel_full_core_1_title')}:</strong> {t('min_gospel_full_core_1_desc')}</li>
+                    <li style={{ marginBottom: '8px' }}><strong>{t('min_gospel_full_core_2_title')}:</strong> {t('min_gospel_full_core_2_desc')}</li>
+                    <li style={{ marginBottom: '8px' }}><strong>{t('min_gospel_full_core_3_title')}:</strong> {t('min_gospel_full_core_3_desc')}</li>
+                  </ul>
+                  <p>{t('min_popup_desc_suffix')}</p>
+                </div>
+              ) : (
+                <p data-aos="fade-up" style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.6, marginBottom: '24px' }}>
+                  {selectedMinistry.desc}{t('min_popup_desc_suffix')}
+                </p>
+              )}
 
               <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <Link data-aos="fade-up" to="/fellowship#whatsapp" className="btn btn-primary" style={{ textDecoration: 'none', padding: '10px 20px' }}>{t('min_popup_btn')}</Link>
