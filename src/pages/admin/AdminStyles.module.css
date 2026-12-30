@@ -2361,6 +2361,135 @@
   font-weight: 500;
 }
 
+/* Bible Verse Picker */
+.biblePickerBox {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.biblePickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.biblePickerTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #10b981;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bibleSyncBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.bibleSyncBtn:hover {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+.biblePickerGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 1.15fr 0.75fr 1.1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.biblePickerField {
+  min-width: 0;
+  flex: 1;
+}
+
+.biblePickerVersePair {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.biblePickerBox select {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  color: #0f172a;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  text-overflow: ellipsis;
+}
+
+.biblePickerBox select:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.biblePickerBox select:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.bibleToSelect {
+  flex: 0 0 60px;
+  width: 60px !important;
+}
+
+.biblePickerSpinner {
+  position: absolute;
+  right: 1.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #10b981;
+  pointer-events: none;
+  animation: bibleSpin 0.8s linear infinite;
+}
+
+@keyframes bibleSpin {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .biblePickerGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .biblePickerGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .formRow2 {
   display: grid;
   grid-template-columns: 1fr 1fr;

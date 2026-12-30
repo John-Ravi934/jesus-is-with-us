@@ -33,12 +33,14 @@
 }
 
 .ministriesGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2.5rem;
 }
 
 .ministryCard {
+  width: calc((100% - 5rem) / 3);
   background: var(--color-white);
   border-radius: var(--border-radius-card);
   overflow: hidden;
@@ -140,8 +142,8 @@
 }
 
 @media (max-width: 1024px) {
-  .ministriesGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .ministryCard {
+    width: calc((100% - 2.5rem) / 2);
   }
 }
 
@@ -150,8 +152,8 @@
     min-height: 40vh;
   }
 
-  .ministriesGrid {
-    grid-template-columns: 1fr;
+  .ministryCard {
+    width: 100%;
   }
 
   .impactStats {

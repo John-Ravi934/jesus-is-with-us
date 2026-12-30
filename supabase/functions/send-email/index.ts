@@ -2,7 +2,8 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 
 // Your secure environment variables
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
-const ADMIN_EMAIL = Deno.env.get('ADMIN_EMAIL') || 'your-personal-email@gmail.com'
+const ADMIN_EMAIL = Deno.env.get('ADMIN_EMAIL') || 'jiwcministry033@gmail.com'
+const FROM_EMAIL = Deno.env.get('RESEND_FROM_EMAIL') || 'Jesus Is With Us <onboarding@resend.dev>'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -29,7 +30,8 @@ serve(async (req) => {
         'Authorization': `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: 'Jesus Is With Us <onboarding@resend.dev>', 
+        from: FROM_EMAIL,
+        reply_to: email || undefined,
         to: [ADMIN_EMAIL],
         subject: emailSubject,
         html: `

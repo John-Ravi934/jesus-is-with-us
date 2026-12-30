@@ -33,12 +33,14 @@
 }
 
 .groupsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2rem;
 }
 
 .groupCard {
+  width: calc((100% - 2rem) / 2);
   background: linear-gradient(145deg, #1e293b, #0f172a);
   border-radius: 20px;
   padding: 2.5rem;
@@ -287,8 +289,8 @@
 }
 
 @media (max-width: 768px) {
-  .groupsGrid {
-    grid-template-columns: 1fr;
+  .groupCard {
+    width: 100%;
   }
 
   .inputGroup {

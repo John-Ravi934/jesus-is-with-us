@@ -42,6 +42,9 @@ export default function Fellowship() {
     { title: t('fel_group_2_title'), time: t('fel_group_2_time'), location: t('fel_group_2_loc'), desc: t('fel_group_2_desc') },
     { title: t('fel_group_3_title'), time: t('fel_group_3_time'), location: t('fel_group_3_loc'), desc: t('fel_group_3_desc') },
     { title: t('fel_group_4_title'), time: t('fel_group_4_time'), location: t('fel_group_4_loc'), desc: t('fel_group_4_desc') },
+    { title: t('fel_group_5_title'), time: t('fel_group_5_time'), location: t('fel_group_5_loc'), desc: t('fel_group_5_desc') },
+    { title: t('fel_group_6_title'), time: t('fel_group_6_time'), location: t('fel_group_6_loc'), desc: t('fel_group_6_desc') },
+    { title: t('fel_group_7_title'), time: t('fel_group_7_time'), location: t('fel_group_7_loc'), desc: t('fel_group_7_desc') },
   ];
 
   return (
@@ -176,6 +179,10 @@ export default function Fellowship() {
                 <option value="bible">{t('fel_form_select_opt4')}</option>
                 <option value="volunteer">{t('fel_form_select_opt5')}</option>
                 <option value="sunday">{t('fel_form_select_opt6')}</option>
+                <option value="family">{t('fel_form_select_opt7')}</option>
+                <option value="marketplace">{t('fel_form_select_opt8')}</option>
+                <option value="children">{t('fel_form_select_opt9')}</option>
+                <option value="teen's">{t('fel_form_select_opt10')}</option>
               </select>
               <textarea placeholder={t('fel_form_msg')} rows="4" style={{ resize: 'vertical' }}></textarea>
               <button data-aos="fade-up" type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={isSubmitting}>

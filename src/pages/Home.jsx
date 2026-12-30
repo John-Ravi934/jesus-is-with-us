@@ -464,7 +464,7 @@ export default function Home() {
         <div className={styles.servicesContent} data-aos="zoom-in" data-aos-duration="1000">
           <h2>{t('services_title')} <span className="script-accent" style={{ color: 'var(--color-golden-accent)', fontSize: '1.2em' }}>{t('services_title_2')}</span></h2>
           <div className={styles.servicesList}>
-            <p><strong>{t('service_1')}</strong> 6:00 AM - 8:00 AM</p>
+            <p><strong>{t('service_1')}</strong> 9:00 AM - 11:30 AM</p>
             <p><strong>{t('service_2')}</strong> 11:00 AM - 1:00 PM</p>
             <p><strong>{t('service_3')}</strong> 7:00 PM - 8:30 PM</p>
             <p><strong>{t('service_4')}</strong> 7:00 PM - 8:30 PM</p>
@@ -495,22 +495,28 @@ export default function Home() {
         <div className={`container ${styles.splitGrid}`}>
           <div className={styles.splitColumn}>
             <h2 data-aos="fade-up"><span className="script-accent">{t('sermons_title')}</span> {t('sermons_title_2')}</h2>
-            <div data-aos="fade-up" className={styles.stackedCards}>
-              <img data-aos="fade-up" src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?ixlib=rb-4.0.3&w=400&q=80" alt="Sermon 1" className={styles.stackItem1} />
-              <img data-aos="fade-up" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=400&q=80" alt="Sermon 2" className={styles.stackItem2} />
-              <img data-aos="fade-up" src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?ixlib=rb-4.0.3&w=400&q=80" alt="Sermon 3" className={styles.stackItem3} />
-            </div>
+            <Link data-aos="fade-up" to="/resources" className={styles.reflectionShowcase} aria-label="View Latest Sermons">
+              <div className={styles.reflectionPrimary}>
+                <img src="/assets/Sermons.webp" alt="Latest Sermons" className={styles.showcaseImg} />
+              </div>
+              <div className={styles.reflectionMirror} aria-hidden="true">
+                <img src="/assets/Sermons.webp" alt="" className={styles.showcaseMirrorImg} />
+              </div>
+            </Link>
             <p data-aos="fade-up" className={styles.splitDesc}>{t('sermons_desc')}</p>
             <Link data-aos="fade-up" to="/resources" className={styles.viewAll}>{t('sermons_btn')} <ArrowRight size={16} /></Link>
           </div>
 
           <div className={styles.splitColumn}>
             <h2 data-aos="fade-up"><span className="script-accent">{t('gallery_title')}</span> {t('gallery_title_2')}</h2>
-            <div data-aos="fade-up" className={styles.stackedCards}>
-              <img data-aos="fade-up" src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?ixlib=rb-4.0.3&w=400&q=80" alt="Gallery 1" className={styles.stackItem1} />
-              <img data-aos="fade-up" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&w=400&q=80" alt="Gallery 2" className={styles.stackItem2} />
-              <img data-aos="fade-up" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&w=400&q=80" alt="Gallery 3" className={styles.stackItem3} />
-            </div>
+            <Link data-aos="fade-up" to="/gallery" className={styles.reflectionShowcase} aria-label="View Photo Gallery">
+              <div className={styles.reflectionPrimary}>
+                <img src="/assets/Gallery.webp" alt="Photo Gallery" className={styles.showcaseImg} />
+              </div>
+              <div className={styles.reflectionMirror} aria-hidden="true">
+                <img src="/assets/Gallery.webp" alt="" className={styles.showcaseMirrorImg} />
+              </div>
+            </Link>
             <p data-aos="fade-up" className={styles.splitDesc}>
               {t('gallery_desc')}
             </p>
