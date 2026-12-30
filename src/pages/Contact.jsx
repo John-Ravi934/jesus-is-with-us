@@ -214,16 +214,41 @@ export default function Contact() {
       </section>
 
       <section data-aos="fade-up" className={styles.mapSection} id="map">
-        <div className={styles.mapPlaceholder} style={{ padding: 0, overflow: 'hidden', display: 'flex', height: '500px' }}>
-          <iframe
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            loading="lazy"
-            allowFullScreen
-            src="https://maps.google.com/maps?q=Jesus%20Is%20With%20Us%20Church,%20M3FC+8C9,%20Kollapatty,%20Salem,%20Tamil%20Nadu%20636030&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            title="Google Maps"
-          ></iframe>
+        <div className={styles.mapLayout}>
+          <div className={styles.qrPanel}>
+            <div className={styles.qrBadge}>
+              <MapPin size={16} />
+              <span>Church Location</span>
+            </div>
+            <div className={styles.qrFrame}>
+              <img
+                src="/assets/Church%20Location%20Qr.webp"
+                alt="Jesus Is With Us Church Location QR Code"
+                className={styles.qrImage}
+              />
+            </div>
+            <h3 className={styles.qrTitle}>Scan for Directions</h3>
+            <p className={styles.qrText}>Point your phone camera at this QR code to navigate straight to our church.</p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jesus+Is+With+Us+Church,+M3FC%2B8C9,+Kollapatty,+Salem,+Tamil+Nadu+636030"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.qrMapLink}
+            >
+              Open in Google Maps
+            </a>
+          </div>
+          <div className={styles.mapFrame}>
+            <iframe
+              width="100%"
+              height="100%"
+              style={{ border: 0, display: 'block' }}
+              loading="lazy"
+              allowFullScreen
+              src="https://maps.google.com/maps?q=Jesus%20Is%20With%20Us%20Church,%20M3FC+8C9,%20Kollapatty,%20Salem,%20Tamil%20Nadu%20636030&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              title="Jesus Is With Us Church Location Map"
+            ></iframe>
+          </div>
         </div>
       </section>
     </>

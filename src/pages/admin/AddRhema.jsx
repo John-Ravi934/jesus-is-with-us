@@ -7,6 +7,8 @@ import { UploadCloud, Save, FileEdit, BookOpen, Folder, Globe, Calendar, Link as
 import styles from './AdminStyles.module.css';
 
 import { getCategories } from '../../services/categoryService';
+import BibleVersePicker from '../../components/admin/BibleVersePicker';
+import { TAMIL_BIBLE_VERSIONS, ENGLISH_BIBLE_VERSIONS } from '../../constants/bibleData';
 
 const languages = ["English", "Tamil"];
 
@@ -27,6 +29,9 @@ export default function AddRhema() {
   const [tamilFile, setTamilFile] = useState(null);
   const [tamilPreview, setTamilPreview] = useState(null);
   const [originalTamilPoster, setOriginalTamilPoster] = useState(null);
+
+  const [tamilBibleSelection, setTamilBibleSelection] = useState(null);
+  const [englishBibleSelection, setEnglishBibleSelection] = useState(null);
 
   const [formData, setFormData] = useState({
     tamilReference: '',
@@ -217,6 +222,20 @@ export default function AddRhema() {
 
               <div className={styles.formGroup}>
                 <label>Bible Verse Text (Tamil)</label>
+                <BibleVersePicker
+                  lang="ta"
+                  versions={TAMIL_BIBLE_VERSIONS}
+                  defaultVersion="TBSI"
+                  syncSource={englishBibleSelection}
+                  onSelectionChange={setTamilBibleSelection}
+                  onSelectVerse={({ reference, text }) => {
+                    setFormData((prev) => ({
+                      ...prev,
+                      tamilReference: reference,
+                      verse: text,
+                    }));
+                  }}
+                />
                 <div className={styles.textareaWrapper}>
                   <textarea
                     name="verse"
@@ -233,6 +252,20 @@ export default function AddRhema() {
 
               <div className={styles.formGroup}>
                 <label>Bible Verse Text (English)</label>
+                <BibleVersePicker
+                  lang="en"
+                  versions={ENGLISH_BIBLE_VERSIONS}
+                  defaultVersion="KJV"
+                  syncSource={tamilBibleSelection}
+                  onSelectionChange={setEnglishBibleSelection}
+                  onSelectVerse={({ reference, text }) => {
+                    setFormData((prev) => ({
+                      ...prev,
+                      englishReference: reference,
+                      verseEn: text,
+                    }));
+                  }}
+                />
                 <div className={styles.textareaWrapper}>
                   <textarea
                     name="verseEn"

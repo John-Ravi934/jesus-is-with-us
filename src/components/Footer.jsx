@@ -71,7 +71,7 @@ export default function Footer() {
           <h3>{t('footer_contact')}</h3>
           <ul>
             <li><MapPin size={18} /> {t('footer_address')}</li>
-            <li><Phone size={18} /> +91 95977 54872, +91 82206 66746</li>
+            <li><Phone size={18} /> {t('footer_phone')}</li>
             <li><Mail size={18} /> jiwcministry033@gmail.com </li>
           </ul>
         </div>

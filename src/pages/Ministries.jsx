@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Users, Heart, BookOpen, Music, Home, Globe, X } from 'lucide-react';
+import { ArrowRight, Users, Heart, BookOpen, Music, Home, Globe, GraduationCap, HandHeart, HeartHandshake, Flame, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import styles from './Ministries.module.css';
 import SEO from '../components/seo/SEO';
@@ -14,7 +14,11 @@ export default function Ministries() {
     { title: t('min_list_children'), icon: <Heart size={40} />, img: '/assets/children-ministries.jpeg', desc: t('min_list_children_desc') },
     { title: t('min_list_youth'), icon: <Users size={40} />, img: '/assets/youth-meeting.webp', desc: t('min_list_youth_desc') },
     { title: t('min_list_family'), icon: <Users size={40} />, img: '/assets/family-ministries.webp', desc: t('min_list_family_desc') },
-    { title: t('min_list_worship'), icon: <Music size={40} />, img: '/assets/worship-ministries.webp', desc: t('min_list_worship_desc') }
+    { title: t('min_list_worship'), icon: <Music size={40} />, img: '/assets/worship-ministries.webp', desc: t('min_list_worship_desc') },
+    { title: t('min_list_youth_training'), icon: <GraduationCap size={40} />, img: '/assets/youth-discipleship.jpg', desc: t('min_list_youth_training_desc') },
+    { title: t('min_list_social'), icon: <HandHeart size={40} />, img: '/assets/compassion-ministries.jpg', desc: t('min_list_social_desc') },
+    { title: t('min_list_widow_children'), icon: <HeartHandshake size={40} />, img: '/assets/widow-children-care.jpg', desc: t('min_list_widow_children_desc') },
+    { title: t('min_list_deliverance'), icon: <Flame size={40} />, img: '/assets/deliverance-ministries.jpg', desc: t('min_list_deliverance_desc') }
   ];
 
   const [selectedMinistry, setSelectedMinistry] = useState(null);
