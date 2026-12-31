@@ -1,8 +1,8 @@
 .hero {
   position: relative;
-  min-height: 600px;
+  min-height: clamp(340px, 55vh, 560px);
   background-image: url('/assets/resources.webp');
-  background-size: 100% 100%;
+  background-size: cover;
   background-position: center;
   display: flex;
   align-items: center;

@@ -2,12 +2,15 @@
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--color-white);
-  padding-top: 80px;
+  padding: 6rem 1.5rem 3rem;
   overflow: hidden;
+  background-color: var(--color-dark-bg);
 }
 
 .videoBg {
@@ -18,6 +21,20 @@
   height: 100%;
   object-fit: cover;
   z-index: 0;
+}
+
+/* jiwm_video.mp4 has baked-in top/bottom black bars (active footage is the middle ~33%).
+   Scaling height to ~315% and centering removes the bars seamlessly on desktop, tablet & mobile. */
+.heroVideoCrop {
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 315%;
+  min-width: 100%;
+  min-height: 315%;
+  max-width: none;
+  transform: translate(-50%, -49%);
+  object-fit: cover;
 }
 
 .liveHeroContainer .videoBg {
@@ -307,10 +324,50 @@
   align-items: stretch;
 }
 
+.pastorReadMoreWrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.pastorReadMoreBtn {
+  gap: 0.5rem;
+  padding: 0.75rem 1.9rem !important;
+  font-size: 0.95rem !important;
+}
+
+.pastorVideoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pastorHeading {
+  font-size: clamp(2rem, 3.5vw, 3.3rem);
+  line-height: 1.25;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+  font-weight: 800;
+}
+
+.pastorHeadingAccent {
+  color: var(--color-golden-accent);
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+}
+
 @media (max-width: 1024px) {
   .pastorGrid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pastorVideoGrid {
+    gap: 0.5rem;
   }
 }
 
@@ -452,28 +509,51 @@
   grid-template-areas:
     "header header"
     "poster list";
-  gap: 3rem;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.upcomingGridSingle {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "poster";
+  justify-items: center;
+}
+
+.featuredEventCol {
+  grid-area: poster;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  align-items: center;
 }
 
 .upcomingHeaderFull {
   grid-area: header;
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 0.75rem;
 }
 
 .posterWrapper {
-  grid-area: poster;
   position: relative;
   border-radius: var(--border-radius-card);
   overflow: hidden;
   box-shadow: var(--shadow-elegant);
   width: 100%;
+  max-width: 390px;
+  background: #0b0e26;
+  margin: 0 auto;
 }
 
 .posterImg {
   width: 100%;
   height: auto;
+  max-height: 460px;
+  object-fit: contain;
   display: block;
+  background: #0b0e26;
 }
 
 .posterCaption {
@@ -481,12 +561,273 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 2rem;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  padding: 1.5rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.92));
   color: var(--color-white);
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.posterCaptionTitle {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.35;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.posterCaptionBtn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  gap: 0.45rem;
+  padding: 0.65rem 1.35rem !important;
+  font-size: 0.9rem !important;
+}
+
+/* Event Details Modal */
+.eventModalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 11, 36, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 1.25rem;
+  overflow: hidden;
+}
+
+.eventModalCard {
+  position: relative;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 22px;
+  max-width: 900px;
+  width: 100%;
+  height: min(82vh, 580px);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: stretch;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+.eventModalClose {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.eventModalClose:hover {
+  background: #e80980;
+  border-color: #e80980;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.eventModalImgWrap {
+  background: linear-gradient(160deg, #090b24 0%, #171941 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.eventModalImg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  object-fit: contain;
+  display: block;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+}
+
+.eventModalBody {
+  padding: 2.25rem 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 9, 128, 0.65) #f1f5f9;
+}
+
+.eventModalBody::-webkit-scrollbar {
+  width: 8px;
+}
+
+.eventModalBody::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 999px;
+  margin: 18px 4px;
+}
+
+.eventModalBody::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e80980 0%, #f59e0b 100%);
+  border-radius: 999px;
+  border: 2px solid #f1f5f9;
+}
+
+.eventModalBody::-webkit-scrollbar-thumb:hover {
+  background: #c8076f;
+}
+
+.eventModalTitle {
+  margin: 0;
+  padding-right: 1.5rem;
+  color: #0f172a;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.35;
+}
+
+.eventModalAltTitle {
+  margin: -0.35rem 0 0;
+  color: #64748b;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.eventModalMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.95rem 1.15rem;
+  margin-top: 0.2rem;
+}
+
+.eventModalMetaRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: #334155;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.eventModalMetaRow svg {
+  color: var(--color-primary-pink);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.eventModalDesc {
+  color: #475569;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.eventModalDesc p {
+  margin: 0 0 0.75rem;
+}
+
+.eventModalAltDesc {
+  color: #64748b;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.75rem;
+}
+
+.eventModalActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.eventModalActions a {
+  padding: 0.72rem 1.4rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .eventModalBackdrop {
+    padding: 0.85rem;
+  }
+
+  .eventModalCard {
+    grid-template-columns: 1fr;
+    height: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(232, 9, 128, 0.65) #f1f5f9;
+  }
+
+  .eventModalCard::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .eventModalCard::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+
+  .eventModalCard::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #e80980 0%, #f59e0b 100%);
+    border-radius: 999px;
+  }
+
+  .eventModalImgWrap {
+    height: auto;
+    max-height: 300px;
+    padding: 1rem;
+  }
+
+  .eventModalImg {
+    max-height: 268px;
+  }
+
+  .eventModalBody {
+    height: auto;
+    padding: 1.35rem;
+    overflow-y: visible;
+  }
+
+  .posterWrapper {
+    max-width: 340px;
+  }
+
+  .posterImg {
+    max-height: 390px;
+  }
+
+  .posterCaption {
+    padding: 1rem;
+  }
+
+  .posterCaptionBtn {
+    width: auto;
+  }
 }
 
 .eventsList {
@@ -684,17 +1025,22 @@
 /* Added Mobile Responsiveness */
 @media (max-width: 768px) {
   .hero {
-    padding: 6rem 5% 3rem 5%;
+    min-height: 100svh;
+    height: 100svh;
+    padding: 5.5rem 1.25rem 2.5rem;
   }
 
-  .heroTitle {
-    font-size: 2.2rem;
+  .heroText {
+    font-size: 0.95rem;
+    margin: 1rem auto 1.75rem;
   }
 
   .heroActions {
     flex-direction: column;
     width: 100%;
-    gap: 1rem;
+    max-width: 340px;
+    margin: 0 auto;
+    gap: 0.85rem;
   }
 
   .heroActions button,
@@ -719,56 +1065,37 @@
   }
 
   .servicesSection {
-    padding: 4rem 0;
+    padding: 3.5rem 1rem;
+    background-attachment: scroll;
   }
 
-  .aboutText h2,
-  .servicesContent h2 {
-    font-size: 2rem;
+  .servicesContent {
+    padding: 2rem 1.25rem;
   }
 
   .aboutActions {
-    margin-bottom: 2rem !important;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem !important;
   }
 
   .locationCard {
     flex-direction: column;
     gap: 1rem;
-    padding: 1rem;
+    padding: 1.15rem;
   }
 
-  .miniVideoSlider {
-    flex-wrap: wrap;
-    justify-content: center;
+  .eventItem {
+    gap: 1rem;
+    padding: 0.85rem;
   }
 
-  .serviceSchedule {
-    padding: 1.5rem;
+  .eventItem img {
+    width: 82px;
+    height: 82px;
   }
 
-  .posterSection,
-  .upcomingList {
-    padding: 1.5rem;
-  }
-
-  .stackedCards {
-    width: 100%;
-    height: 280px;
-    margin: 2rem auto;
-  }
-
-  .stackedCards img {
-    height: 200px;
-  }
-
-  .stackItem2 {
-    left: 10px;
-    top: 15px;
-  }
-
-  .stackItem3 {
-    left: 20px;
-    top: 30px;
+  .pastorSection {
+    padding: 3.5rem 0;
   }
 
   .scatterImg {
