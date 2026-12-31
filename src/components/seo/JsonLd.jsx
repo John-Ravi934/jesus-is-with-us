@@ -5,7 +5,7 @@ export function JsonLd({ schema }) {
   );
 }
 
-const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://jesusiswithuschurch.vercel.app';
+const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://jesusiswithusministries.org').replace(/\/$/, '');
 
 export const churchSchema = {
   "@context": "https://schema.org",
@@ -18,7 +18,7 @@ export const churchSchema = {
     "Yesu Nammodu Irukiror Sabai"
   ],
   "url": SITE_URL,
-  "logo": `${SITE_URL}/favicon.svg`,
+  "logo": `${SITE_URL}/assets/logo.webp`,
   "image": `${SITE_URL}/assets/church_image.webp`,
   "description": "Jesus Is With Us Church (also known as Jesus Is With Us Ministries) is a vibrant Christian community in Salem, Tamil Nadu, led by Pastor Israel Raj. Dedicated to worship, fellowship, and spreading the Gospel.",
   "address": {
@@ -37,22 +37,22 @@ export const churchSchema = {
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Sunday",
-      "opens": "06:00",
-      "closes": "13:00"
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "09:00",
+      "closes": "21:00"
     },
     {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": "Sunday",
-      "opens": "18:30",
-      "closes": "20:30"
+      "opens": "07:00",
+      "closes": "21:00"
     }
   ],
   "sameAs": [
     "https://www.youtube.com/@jesusiswithusministries/featured",
     "https://www.instagram.com/jiwuchurchofficial?avpt=MXBqN2U3cHdrOWZjZg==",
     "https://www.facebook.com/share/1BqSmZKf3S/",
-    "https://sharechat.com/profile/1894693559"
+    "https://sharechat.com/profile/jesusiswithusministry1997?d=n"
   ]
 };
 

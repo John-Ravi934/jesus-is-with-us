@@ -222,7 +222,7 @@ export default function Contact() {
             </div>
             <div className={styles.qrFrame}>
               <img
-                src="/assets/Church%20Location%20Qr.webp"
+                src="/assets/church_location.webp"
                 alt="Jesus Is With Us Church Location QR Code"
                 className={styles.qrImage}
               />

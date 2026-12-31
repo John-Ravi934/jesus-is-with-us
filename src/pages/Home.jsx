@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useRealtimeSync } from '../hooks/useRealtimeSync';
-import { ArrowRight, PlayCircle, MapPin, Phone, Mail, Calendar, Quote, Flame, Church, Users, HeartHandshake, Globe, UserCircle } from 'lucide-react';
+import { ArrowRight, PlayCircle, MapPin, Phone, Calendar, Clock, Quote, Flame, Church, Users, HeartHandshake, Globe, UserCircle, X, ExternalLink } from 'lucide-react';
 import styles from './Home.module.css';
 import { getEvents } from '../services/eventService';
 import AnnouncementPopup from '../components/AnnouncementPopup';
@@ -17,15 +17,18 @@ export default function Home() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeEventIndex, setActiveEventIndex] = useState(0);
+  const [selectedEvent, setSelectedEvent] = useState(null);
   const [liveSettings, setLiveSettings] = useState({ is_active: false, link: '', tooltip: 'Live started in the youtube' });
 
   // Swipe & Mouse Drag logic
   const touchStartX = useRef(null);
   const isDragging = useRef(false);
+  const didSwipeRef = useRef(false);
 
   const handleDragStart = (clientX) => {
     touchStartX.current = clientX;
     isDragging.current = true;
+    didSwipeRef.current = false;
   };
 
   const handleDragEnd = (clientX) => {
@@ -33,13 +36,30 @@ export default function Home() {
     const diff = touchStartX.current - clientX;
 
     if (Math.abs(diff) > 50) {
+      didSwipeRef.current = true;
       if (diff > 0) setActiveEventIndex(prev => (prev + 1) % events.length);
       else setActiveEventIndex(prev => (prev - 1 + events.length) % events.length);
+    } else if (Math.abs(diff) > 10) {
+      didSwipeRef.current = true;
     }
 
     touchStartX.current = null;
     isDragging.current = false;
   };
+
+  useEffect(() => {
+    if (!selectedEvent) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedEvent(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedEvent]);
 
   const handleTouchStart = (e) => handleDragStart(e.touches[0].clientX);
   const handleTouchEnd = (e) => handleDragEnd(e.changedTouches[0].clientX);
@@ -110,8 +130,8 @@ export default function Home() {
             allowFullScreen
           ></iframe>
         ) : (
-          <video autoPlay loop muted playsInline className={styles.videoBg}>
-            <source src="/assets\jiwm_video.mp4" type="video/mp4" />
+          <video autoPlay loop muted playsInline className={`${styles.videoBg} ${styles.heroVideoCrop}`}>
+            <source src="/assets/jiwm_video.mp4" type="video/mp4" />
           </video>
         )}
 
@@ -207,20 +227,25 @@ export default function Home() {
 
               {/* Posters / Videos Section */}
               <div style={{ marginTop: 'auto' }}>
-                <div data-aos="fade-up" data-aos-delay="300" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '1.5rem' }}>
-                  <a href="https://www.youtube.com/watch?v=EGM8hrQeMLM&list=PLce0r2v0QQjKyUcIgKmlkuay14trK6BeB" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
+                <div data-aos="fade-up" data-aos-delay="250" className={styles.pastorReadMoreWrap}>
+                  <Link to="/about" className={`btn btn-primary ${styles.pastorReadMoreBtn}`}>
+                    {t('pastor_read_more_btn')} <ArrowRight size={16} />
+                  </Link>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300" className={styles.pastorVideoGrid}>
+                  <a href="https://www.youtube.com/watch?v=Vm0CKFEyIxw" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
                     <img src="/assets/pastor-poster1.webp" alt="Message 1" style={{ width: '100%', display: 'block', aspectRatio: '16/9', objectFit: 'cover' }} />
                     <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)' }}>
                       <PlayCircle size={32} color="#ffffff" />
                     </div>
                   </a>
-                  <a href="https://www.youtube.com/watch?v=gWDPYQQwyrU" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
+                  <a href="https://www.youtube.com/watch?v=T-v-FRu_xlg" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
                     <img src="/assets/pastor-poster2.webp" alt="Message 2" style={{ width: '100%', display: 'block', aspectRatio: '16/9', objectFit: 'cover' }} />
                     <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)' }}>
                       <PlayCircle size={32} color="#ffffff" />
                     </div>
                   </a>
-                  <a href="https://www.youtube.com/watch?v=P0Zyn4O8lFc&list=PLce0r2v0QQjJqnE5RAmWGCrUCVjNrK1nw" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
+                  <a href="https://www.youtube.com/watch?v=NWuc_A0udrw" target="_blank" rel="noreferrer" style={{ display: 'block', position: 'relative', borderRadius: '8px', overflow: 'hidden' }}>
                     <img src="/assets/pastor-poster3.webp" alt="Message 3" style={{ width: '100%', display: 'block', aspectRatio: '16/9', objectFit: 'cover' }} />
                     <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)' }}>
                       <PlayCircle size={32} color="#ffffff" />
@@ -248,10 +273,10 @@ export default function Home() {
                 </span>
               </div>
 
-              <h2 data-aos="fade-left" data-aos-delay="200" style={{ fontSize: 'clamp(2rem, 3.5vw, 3.5rem)', lineHeight: '1.2', color: '#0f172a', marginBottom: '0.5rem', fontWeight: '800' }}>
-                <span style={{ whiteSpace: 'nowrap' }}>{t('pastor_welcome_title_1')}</span><br />
+              <h2 data-aos="fade-left" data-aos-delay="200" className={styles.pastorHeading}>
+                <span>{t('pastor_welcome_title_1')}</span><br />
                 <span>{t('pastor_welcome_title_2')} </span>
-                <span className="script-accent" style={{ color: 'var(--color-golden-accent)', display: 'inline-block', marginTop: '0.5rem', fontSize: 'clamp(3rem, 4.5vw, 4rem)' }}>{t('pastor_welcome_title_3')}</span>
+                <span className={`script-accent ${styles.pastorHeadingAccent}`}>{t('pastor_welcome_title_3')}</span>
               </h2>
 
               <div data-aos="fade-up" data-aos-delay="300" style={{ background: '#ffffff', padding: '1.5rem 2rem', borderRadius: '16px', boxShadow: '0 10px 30px rgba(0,0,0,0.03)', display: 'flex', gap: '1rem', alignItems: 'flex-start', margin: '2.5rem 0', position: 'relative' }}>
@@ -341,7 +366,7 @@ export default function Home() {
 
       {/* 4. Next Upcoming */}
       <section data-aos="fade-up" className="light-section">
-        <div className={`container ${styles.upcomingGrid}`}>
+        <div className={`container ${styles.upcomingGrid} ${events.length === 1 ? styles.upcomingGridSingle : ''}`}>
           <div className={styles.upcomingHeaderFull}>
             <h2 data-aos="fade-up">{t('upcoming_title')} <span className="script-accent">{t('upcoming_title_2')}</span></h2>
           </div>
@@ -353,7 +378,7 @@ export default function Home() {
           ) : (
             <>
               {featuredEvent && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <div className={styles.featuredEventCol}>
                   <div
                     id="featured-event-poster"
                     className={styles.posterWrapper}
@@ -362,20 +387,36 @@ export default function Home() {
                     onMouseDown={handleMouseDown}
                     onMouseUp={handleMouseUp}
                     onMouseLeave={handleMouseLeave}
-                    style={{ touchAction: 'pan-y', cursor: 'grab', userSelect: 'none' }}
+                    onClick={() => {
+                      if (!didSwipeRef.current) setSelectedEvent(featuredEvent);
+                    }}
+                    style={{ touchAction: 'pan-y', cursor: 'pointer', userSelect: 'none' }}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedEvent(featuredEvent);
+                      }
+                    }}
                   >
                     {featuredEvent.image_url ? (
-                      <img data-aos="fade-up" src={featuredEvent.image_url} alt="Poster" className={styles.posterImg} draggable="false" />
+                      <img data-aos="fade-up" src={featuredEvent.image_url} alt={featuredEvent[`title_${language}`] || featuredEvent.title_en || 'Event Poster'} className={styles.posterImg} draggable="false" />
                     ) : (
                       <div style={{ width: '100%', height: '100%', minHeight: '300px', background: '#e2e8f0', borderRadius: '16px' }}></div>
                     )}
                     <div className={styles.posterCaption}>
-                      <h4 data-aos="fade-up">{featuredEvent[`title_${language}`] || featuredEvent.title_en || featuredEvent.title}</h4>
-                      {featuredEvent.learn_more_url && (
-                        <a data-aos="fade-up" href={featuredEvent.learn_more_url} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm" style={{ textDecoration: 'none' }}>
-                          <PlayCircle size={16} /> {t('upcoming_btn_more')}
-                        </a>
-                      )}
+                      <h4 className={styles.posterCaptionTitle}>{featuredEvent[`title_${language}`] || featuredEvent.title_en || featuredEvent.title}</h4>
+                      <button
+                        type="button"
+                        className={`btn btn-primary ${styles.posterCaptionBtn}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedEvent(featuredEvent);
+                        }}
+                      >
+                        <PlayCircle size={16} /> {t('upcoming_btn_more')}
+                      </button>
                     </div>
                   </div>
 
@@ -413,11 +454,7 @@ export default function Home() {
                       onClick={() => {
                         const originalIndex = events.findIndex(e => e.id === event.id);
                         if (originalIndex !== -1) setActiveEventIndex(originalIndex);
-                        const el = document.getElementById('featured-event-poster');
-                        if (el) {
-                          const y = el.getBoundingClientRect().top + window.scrollY - 100;
-                          window.scrollTo({ top: y, behavior: 'smooth' });
-                        }
+                        setSelectedEvent(event);
                       }}
                     >
                       {event.image_url ? (
@@ -528,6 +565,101 @@ export default function Home() {
       </section>
       {/* Prayer CTA */}
       <PrayerCTA />
+
+      {/* Event Details Modal */}
+      {selectedEvent && (() => {
+        const primaryTitle = selectedEvent[`title_${language}`] || selectedEvent.title_en || selectedEvent.title || '';
+        const altTitle = language === 'ta' ? selectedEvent.title_en : selectedEvent.title_ta;
+        const rawPrimaryDesc = selectedEvent[`description_${language}`] || selectedEvent.description_en || selectedEvent.description || '';
+        const cleanPrimaryDesc = rawPrimaryDesc.replace('<!--HIDDEN-->', '').replace('<!--NO_DETAILS-->', '').trim();
+        const displayLocation = (language === 'ta' && selectedEvent.location_ta) ? selectedEvent.location_ta : (selectedEvent.location_en || selectedEvent.location || '');
+        const dateFormatted = selectedEvent.event_date
+          ? new Date(`${selectedEvent.event_date}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })
+          : '';
+
+        return (
+          <div
+            className={styles.eventModalBackdrop}
+            data-lenis-prevent
+            onClick={() => setSelectedEvent(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={primaryTitle}
+          >
+            <div className={styles.eventModalCard} onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className={styles.eventModalClose}
+                onClick={() => setSelectedEvent(null)}
+                aria-label={t('event_modal_close')}
+              >
+                <X size={20} />
+              </button>
+
+              {selectedEvent.image_url && (
+                <div className={styles.eventModalImgWrap}>
+                  <img src={selectedEvent.image_url} alt={primaryTitle} className={styles.eventModalImg} />
+                </div>
+              )}
+
+              <div className={styles.eventModalBody} data-lenis-prevent>
+                <span className="subheading">{t('event_modal_details')}</span>
+                <h3 className={styles.eventModalTitle}>{primaryTitle}</h3>
+                {altTitle && altTitle !== primaryTitle && (
+                  <p className={styles.eventModalAltTitle}>{altTitle}</p>
+                )}
+
+                <div className={styles.eventModalMeta}>
+                  {dateFormatted && (
+                    <div className={styles.eventModalMetaRow}>
+                      <Calendar size={18} />
+                      <span><strong>{t('event_modal_date')}:</strong> {dateFormatted}</span>
+                    </div>
+                  )}
+                  {selectedEvent.event_time && (
+                    <div className={styles.eventModalMetaRow}>
+                      <Clock size={18} />
+                      <span><strong>{t('event_modal_time')}:</strong> {selectedEvent.event_time}</span>
+                    </div>
+                  )}
+                  {displayLocation && (
+                    <div className={styles.eventModalMetaRow}>
+                      <MapPin size={18} />
+                      <span><strong>{t('event_modal_location')}:</strong> {displayLocation}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className={styles.eventModalDesc}>
+                  <p>{cleanPrimaryDesc || t('event_modal_no_desc')}</p>
+                </div>
+
+                <div className={styles.eventModalActions}>
+                  {selectedEvent.learn_more_url && (
+                    <a
+                      href={selectedEvent.learn_more_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                    >
+                      <ExternalLink size={16} style={{ marginRight: '8px' }} />
+                      {t('event_modal_open_link')}
+                    </a>
+                  )}
+                  <Link
+                    to="/contact#map"
+                    className="btn btn-secondary"
+                    onClick={() => setSelectedEvent(null)}
+                  >
+                    <MapPin size={16} style={{ marginRight: '8px' }} />
+                    {t('event_modal_directions')}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </>
   );
 }

@@ -1,10 +1,10 @@
 .header {
   position: fixed;
-  top: 0;
+  top: var(--offline-banner-h, 0px);
   left: 0;
   width: 100%;
   z-index: 1000;
-  transition: all var(--transition-smooth);
+  transition: top 0.3s ease, background 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
   padding: 1.5rem 0;
   background: transparent;
 }

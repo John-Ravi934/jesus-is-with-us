@@ -9,7 +9,7 @@ export default function SEO({
   image = "/assets/church_image.webp",
   url = ""
 }) {
-  const siteUrl = import.meta.env.VITE_SITE_URL || 'https://jesusiswithuschurch.vercel.app';
+  const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://jesusiswithusministries.org').replace(/\/$/, '');
   const fullUrl = `${siteUrl}${url}`;
   const fullImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
 
@@ -18,6 +18,7 @@ export default function SEO({
       {/* Standard metadata */}
       <title>{title}</title>
       <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
 
       {/* Canonical Link */}
       <link rel="canonical" href={fullUrl} />

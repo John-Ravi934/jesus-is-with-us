@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import { X } from 'lucide-react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import { AuthProvider } from './contexts/AuthContext';
@@ -40,6 +41,8 @@ import Notifications from './pages/admin/Notifications';
 
 function App() {
   const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+  const bannerRef = useRef(null);
 
   useEffect(() => {
     AOS.init({
@@ -47,8 +50,14 @@ function App() {
       once: true,
     });
 
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
+    const handleOnline = () => {
+      setIsOnline(true);
+      setBannerDismissed(false);
+    };
+    const handleOffline = () => {
+      setIsOnline(false);
+      setBannerDismissed(false);
+    };
 
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
@@ -59,18 +68,91 @@ function App() {
     };
   }, []);
 
+  const showOfflineBanner = !isOnline && !bannerDismissed;
+
+  // Keep fixed header offset exactly matched to the banner height on all screen sizes
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!showOfflineBanner || !bannerRef.current) {
+      root.style.setProperty('--offline-banner-h', '0px');
+      return;
+    }
+
+    const updateHeight = () => {
+      if (bannerRef.current) {
+        root.style.setProperty('--offline-banner-h', `${bannerRef.current.offsetHeight}px`);
+      }
+    };
+
+    updateHeight();
+    const ro = new ResizeObserver(updateHeight);
+    ro.observe(bannerRef.current);
+    window.addEventListener('resize', updateHeight);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateHeight);
+      root.style.setProperty('--offline-banner-h', '0px');
+    };
+  }, [showOfflineBanner]);
+
   return (
     <LanguageProvider>
       <AuthProvider>
-        {!isOnline && (
-        <div style={{
-          position: 'fixed', top: 0, left: 0, right: 0, zIndex: 99999,
-          backgroundColor: '#ef4444', color: 'white', textAlign: 'center', padding: '0.75rem',
-          fontWeight: '600', fontSize: '0.95rem', boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-        }}>
-          ⚠️ You have a slow or disconnected internet connection. Some features may be unavailable.
+        <div
+          ref={bannerRef}
+          role="status"
+          aria-live="polite"
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            zIndex: 1100,
+            backgroundColor: '#ef4444',
+            color: '#ffffff',
+            padding: '0.6rem 2.75rem 0.6rem 1rem',
+            fontWeight: 600,
+            fontSize: 'clamp(0.8rem, 2.2vw, 0.92rem)',
+            lineHeight: 1.4,
+            boxShadow: '0 4px 12px rgba(0,0,0,0.18)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            textAlign: 'center',
+            transform: showOfflineBanner ? 'translateY(0)' : 'translateY(-100%)',
+            opacity: showOfflineBanner ? 1 : 0,
+            pointerEvents: showOfflineBanner ? 'auto' : 'none',
+            transition: 'transform 0.3s ease, opacity 0.25s ease',
+          }}
+        >
+          <span>⚠️ You have a slow or disconnected internet connection. Some features may be unavailable.</span>
+          <button
+            type="button"
+            onClick={() => setBannerDismissed(true)}
+            aria-label="Close offline message"
+            style={{
+              position: 'absolute',
+              right: '0.65rem',
+              top: '50%',
+              transform: 'translateY(-50%)',
+              width: '28px',
+              height: '28px',
+              borderRadius: '50%',
+              border: 'none',
+              background: 'rgba(255,255,255,0.2)',
+              color: '#ffffff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              padding: 0,
+              flexShrink: 0,
+            }}
+          >
+            <X size={16} />
+          </button>
         </div>
-      )}
       <Toaster position="top-center" />
       <Router>
         <ScrollToTop />

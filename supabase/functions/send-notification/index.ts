@@ -5,7 +5,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
 const FROM_EMAIL = Deno.env.get('RESEND_FROM_EMAIL') || 'Jesus Is With Us <onboarding@resend.dev>'
 const REPLY_TO_EMAIL = Deno.env.get('REPLY_TO_EMAIL') || 'jiwcministry033@gmail.com'
-const SITE_URL = (Deno.env.get('SITE_URL') || 'https://jesusiswithuschurch.vercel.app').replace(/\/$/, '')
+const SITE_URL = (Deno.env.get('SITE_URL') || 'https://jesusiswithusministries.org').replace(/\/$/, '')
 
 const SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/share/1BqSmZKf3S/',

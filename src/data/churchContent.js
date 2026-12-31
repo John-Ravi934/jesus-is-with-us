@@ -55,6 +55,15 @@ export const churchContent = {
     pastor_signature_1: 'In the Service of Christ,',
     pastor_signature_2: 'G. Israel Raj (Pastor Israel Raj)',
     pastor_signature_3: 'Jesus Is With Us Church, Salem',
+    pastor_read_more_btn: 'Read More',
+    event_modal_date: 'Date',
+    event_modal_time: 'Time',
+    event_modal_location: 'Location',
+    event_modal_details: 'Event Details',
+    event_modal_no_desc: 'Join us for this blessed gathering at Jesus Is With Us Church, Salem.',
+    event_modal_directions: 'Get Directions',
+    event_modal_open_link: 'Open Event Link',
+    event_modal_close: 'Close',
 
     // Social Media Links
     social_youtube: 'YouTube',
@@ -482,6 +491,15 @@ export const churchContent = {
     pastor_signature_1: 'கிறிஸ்துவின் பணியில்,',
     pastor_signature_2: 'G. இஸ்ரேல் ராஜ் (PR. ISRAEL RAJ)',
     pastor_signature_3: 'இயேசு நம்மோடு இருக்கிறார் திருச்சபை, சேலம்.',
+    pastor_read_more_btn: 'மேலும் படிக்க',
+    event_modal_date: 'தேதி',
+    event_modal_time: 'நேரம்',
+    event_modal_location: 'இடம்',
+    event_modal_details: 'நிகழ்வு விவரங்கள்',
+    event_modal_no_desc: 'இயேசு நம்மோடு இருக்கிறார் திருச்சபை, சேலத்தில் நடைபெறும் இந்த ஆசீர்வதிக்கப்பட்ட கூட்டத்தில் கலந்து கொள்ளுங்கள்.',
+    event_modal_directions: 'வழிகாட்டுதல் பெற',
+    event_modal_open_link: 'நிகழ்வு இணைப்பைத் திற',
+    event_modal_close: 'மூடு',
 
     // Pastor 2 (Yoseppu - retaining for other sections if needed)
     pastor_name_2: 'யோசேப்பு',
